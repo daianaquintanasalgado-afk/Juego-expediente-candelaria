@@ -1,0 +1,347 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Patrick Hand", sans-serif;
+  --font-body: "Patrick Hand", cursive;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  /* Muted, cozy storybook detective palette (softened, low saturation) */
+  --color-cream: #f8f3e8;
+  --color-cream-dark: #ebe1ce;
+  --color-coffee: #6d584b;
+  --color-coffee-deep: #3a2e2b;
+  --color-terracotta: #b57a67;
+  --color-terracotta-dark: #976150;
+  --color-night: #283241;
+  --color-night-mid: #3a4759;
+  --color-gold: #d9b87e;
+  --color-gold-bright: #e9d0a0;
+  --color-ink: #3a2e2b;
+  --color-stamp: #9d5049;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #283241;
+    color: #3a2e2b;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  button,
+  input,
+  textarea {
+    font-family: inherit;
+  }
+
+  button:focus-visible,
+  input:focus-visible {
+    outline: 3px solid #d9b87e;
+    outline-offset: 2px;
+  }
+}
+
+/* Soft cozy sticker-paper surface inspired by muted indie detective games */
+.paper-surface {
+  background-color: #faf6ec;
+  background-image:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 253, 248, 0.85) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(201, 179, 145, 0.2) 0%, transparent 60%);
+  box-shadow:
+    0 10px 0 rgba(58, 46, 43, 0.14),
+    0 20px 40px rgba(28, 34, 46, 0.34);
+}
+
+/* Soft cross-hatched shading edge */
+.crosshatch-shadow {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(58, 46, 43, 0.06) 0px,
+      rgba(58, 46, 43, 0.06) 1px,
+      transparent 1px,
+      transparent 6px
+    );
+}
+
+/* Rounded cozy comic sticker border */
+.ink-border {
+  border: 3px solid #3a2e2b;
+  border-radius: 26px;
+}
+
+.ink-border-soft {
+  border: 2.5px solid #4d3f39;
+  border-radius: 20px;
+}
+
+/* Chunky outlined sticker headline (soft Little Problems style) */
+.cozy-title-stroke {
+  color: #fffdf8;
+  -webkit-text-stroke: 2.2px #3a2e2b;
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 #3a2e2b,
+    0 5px 12px rgba(58, 46, 43, 0.18);
+  letter-spacing: 0.015em;
+}
+
+/* Fluffy speech-cloud card backing for the title */
+.cloud-banner {
+  background: #fffdf7;
+  border: 3px solid #3a2e2b;
+  border-radius: 999px;
+  box-shadow: 0 5px 0 rgba(58, 46, 43, 0.18);
+}
+
+/* Cozy rounded comic button with subtle tilt on hover */
+.ink-button {
+  border: 2.5px solid #3a2e2b;
+  border-radius: 18px;
+  box-shadow: 0 4px 0 #3a2e2b;
+  transition: transform 170ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 170ms cubic-bezier(0.16, 1, 0.3, 1), background-color 170ms ease;
+}
+
+.ink-button:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(-1deg) scale(1.02);
+  box-shadow: 0 6px 0 #3a2e2b;
+}
+
+.ink-button:active:not(:disabled) {
+  transform: translateY(2px) rotate(0.4deg) scale(0.99);
+  box-shadow: 0 1px 0 #3a2e2b;
+}
+
+.ink-button-alt:hover:not(:disabled) {
+  transform: translateY(-2px) rotate(1deg) scale(1.02);
+}
+
+/* Soft rounded newspaper cutout tile */
+.news-tile {
+  background-color: #fbf7ee;
+  background-image: linear-gradient(160deg, #fffcf6 0%, #eee4d0 100%);
+  border: 2.5px solid #3a2e2b;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 rgba(58, 46, 43, 0.65);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 160ms ease;
+}
+
+.news-tile:hover:not(:disabled) {
+  transform: translateY(-3px) rotate(-1.5deg) scale(1.04);
+  box-shadow: 0 5px 0 rgba(58, 46, 43, 0.72);
+}
+
+/* Softened dusty rose alarm flash */
+@keyframes alarmFlash {
+  0%, 100% { opacity: 0; }
+  18%, 55% { opacity: 0.32; }
+  38% { opacity: 0.1; }
+}
+
+.animate-alarm-flash {
+  animation: alarmFlash 0.65s ease-out 2;
+}
+
+@keyframes inkShake {
+  0%, 100% { transform: translateX(0); }
+  16% { transform: translateX(-7px) rotate(-0.6deg); }
+  33% { transform: translateX(6px) rotate(0.6deg); }
+  50% { transform: translateX(-4px) rotate(-0.4deg); }
+  66% { transform: translateX(3px) rotate(0.3deg); }
+  84% { transform: translateX(-1px); }
+}
+
+.animate-ink-shake {
+  animation: inkShake 0.45s ease-out;
+}
+
+@keyframes lampFlicker {
+  0%, 100% { opacity: 0.78; }
+  25% { opacity: 0.66; }
+  45% { opacity: 0.88; }
+  72% { opacity: 0.72; }
+}
+
+.animate-lamp-flicker {
+  animation: lampFlicker 4.8s ease-in-out infinite;
+}
+
+@keyframes floatDust {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 0.48; }
+  80% { opacity: 0.36; }
+  100% { transform: translate3d(20px, -85px, 0); opacity: 0; }
+}
+
+.animate-dust {
+  animation: floatDust linear infinite;
+}
+
+@keyframes rainFall {
+  0% { transform: translate3d(0, -18vh, 0) rotate(10deg); opacity: 0; }
+  15% { opacity: 0.36; }
+  85% { opacity: 0.28; }
+  100% { transform: translate3d(-44px, 112vh, 0) rotate(10deg); opacity: 0; }
+}
+
+.animate-rain {
+  animation: rainFall linear infinite;
+}
+
+@keyframes steamRise {
+  0% { transform: translate3d(0, 12px, 0) scaleX(0.9); opacity: 0; }
+  30% { opacity: 0.42; }
+  70% { opacity: 0.26; }
+  100% { transform: translate3d(12px, -80px, 0) scaleX(1.3); opacity: 0; }
+}
+
+.animate-steam {
+  animation: steamRise 4.4s ease-out infinite;
+}
+
+@keyframes walkOut {
+  0% { transform: scale(1); opacity: 1; filter: blur(0px); }
+  100% { transform: scale(1.12) translateY(-8px); opacity: 0; filter: blur(3px); }
+}
+
+@keyframes walkIn {
+  0% { transform: scale(0.94) translateY(8px); opacity: 0; filter: blur(2px); }
+  100% { transform: scale(1); opacity: 1; filter: blur(0px); }
+}
+
+.animate-walk-out {
+  animation: walkOut 520ms cubic-bezier(0.32, 0, 0.67, 0) forwards;
+}
+
+.animate-walk-in {
+  animation: walkIn 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes goldPulse {
+  0%, 100% { transform: scale(1); opacity: 0.56; }
+  50% { transform: scale(1.06); opacity: 0.8; }
+}
+
+.animate-gold-pulse {
+  animation: goldPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes stampSlam {
+  0% { transform: scale(1.9) rotate(-20deg); opacity: 0; }
+  70% { transform: scale(0.96) rotate(-10deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-11deg); opacity: 1; }
+}
+
+.animate-stamp-slam {
+  animation: stampSlam 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes noteAppear {
+  0% { transform: translateY(10px) scale(0.97); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.animate-note-appear {
+  animation: noteAppear 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Handwriting pen stroke reveal for new notebook entries */
+@keyframes inkWrite {
+  0% { clip-path: inset(0 100% 0 0); opacity: 0.4; }
+  100% { clip-path: inset(0 0% 0 0); opacity: 1; }
+}
+
+.animate-ink-write {
+  animation: inkWrite 650ms cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+/* Subtle heartbeat border pulse in last 15 seconds */
+@keyframes heartbeatPulse {
+  0%, 100% { opacity: 0.14; transform: scale(1); }
+  16% { opacity: 0.42; transform: scale(1.01); }
+  28% { opacity: 0.18; transform: scale(1); }
+  42% { opacity: 0.34; transform: scale(1.006); }
+}
+
+.animate-heartbeat-pulse {
+  animation: heartbeatPulse 1.15s ease-in-out infinite;
+}
+
+/* Low-time subtle flashlight beam flicker */
+@keyframes beamFlicker {
+  0%, 100% { opacity: 1; }
+  18% { opacity: 0.84; }
+  22% { opacity: 1; }
+  57% { opacity: 0.76; }
+  61% { opacity: 0.96; }
+  88% { opacity: 0.88; }
+}
+
+.animate-beam-flicker {
+  animation: beamFlicker 1.6s linear infinite;
+}
+
+.parchment-scroll::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.parchment-scroll::-webkit-scrollbar-track {
+  background: rgba(109, 88, 75, 0.08);
+  border-radius: 6px;
+}
+
+.parchment-scroll::-webkit-scrollbar-thumb {
+  background: rgba(109, 88, 75, 0.34);
+  border-radius: 6px;
+}
+
+@media print {
+  body, html, #root {
+    background: #ffffff !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-carnet {
+    box-shadow: none !important;
+    border: 3px solid #3a2e2b !important;
+    margin: 24px auto !important;
+    max-width: 680px !important;
+    break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rain,
+  .animate-dust,
+  .animate-lamp-flicker,
+  .animate-steam,
+  .animate-gold-pulse,
+  .animate-heartbeat-pulse,
+  .animate-beam-flicker {
+    animation: none !important;
+  }
+  .animate-walk-out,
+  .animate-walk-in,
+  .animate-stamp-slam,
+  .animate-note-appear,
+  .animate-alarm-flash,
+  .animate-ink-shake,
+  .animate-ink-write {
+    animation-duration: 0.01ms !important;
+  }
+}

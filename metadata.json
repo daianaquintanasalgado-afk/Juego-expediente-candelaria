@@ -1,0 +1,6 @@
+{
+  "name": "Expediente Candelaria",
+  "description": "Juego educativo de misterio en primera persona para la asignatura Lógica, ilustrado como un cuaderno de detective en acuarela en La Candelaria, Bogotá.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
